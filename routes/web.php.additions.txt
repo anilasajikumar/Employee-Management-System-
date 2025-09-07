@@ -1,0 +1,11 @@
+<?php
+// Add these to routes/web.php
+
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\ImportExportController;
+
+Route::middleware(['auth'])->group(function () {
+    Route::resource('employees', EmployeeController::class);
+    Route::post('employees/import', [ImportExportController::class, 'import'])->name('employees.import');
+    Route::get('employees/export', [ImportExportController::class, 'export'])->name('employees.export');
+});
